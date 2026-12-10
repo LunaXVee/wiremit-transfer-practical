@@ -1,0 +1,24 @@
+{
+  "name": "wiremit-transfer-practical",
+  "version": "1.0.0",
+  "description": "Building a simple money transfer service for customers",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LunaXVee/wiremit-transfer-practical.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LunaXVee/wiremit-transfer-practical/issues"
+  },
+  "homepage": "https://github.com/LunaXVee/wiremit-transfer-practical#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
