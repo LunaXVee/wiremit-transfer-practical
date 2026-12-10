@@ -3,10 +3,18 @@ Building a simple money transfer service for customers
 
 ## Focus area
 
-## Database structure
+## Database structure (Task 1)
 - `db/schema.sql`: all the tables and their rules (customers, recipients, transfers)
 - `db/sample_data.sql`: sample data for customers, recipients and transfers
 - `db/queries.sql`: the three queries that needed answering
+
+## Fee calculation fix (Task 2)
+Bugs fixed in the original function:
+1. 0.3 is 30%, not 3%
+2. fee == 2 compares instead of assigning (fee=2), so the $2.00 minimum never applied
+3. round(fee) rounds to rounds to whole dollars instead of cents, so a $4.50 fee becomes $4 as opposed to $5
+4. Decimal numbers are floats so can't store money exactly so I work in whole cents instead
+
 
 ## My Assumptions
 - Money is stored as cents (USD 10 = 1000 cents) for easy calculations and so that the amounts are always exact, with no rounding errors which comes with decimals
