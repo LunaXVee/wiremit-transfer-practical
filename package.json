@@ -20,5 +20,9 @@
   "homepage": "https://github.com/LunaXVee/wiremit-transfer-practical#readme",
   "devDependencies": {
     "jest": "^30.5.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   }
 }
