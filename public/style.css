@@ -1,0 +1,109 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f323b;
+  font-family: system-ui, -apple-system, sans-serif;
+  flex-direction: column;
+}
+
+.headline {
+  color: #ffffff;
+  font-size: 56px;
+  font-weight: 800;
+  margin: 0 0 24px;
+  text-align: center;
+}
+.highlight { color: #5fcc45; }
+
+.card {
+  background: #ffffff;
+  border: 3px solid #5fcc45;
+  border-radius: 24px;
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  color: #6b7a85;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+input, select {
+  font-size: 24px;
+  font-weight: 700;
+  padding: 14px 16px;
+  border: 1px solid #dde3e8;
+  border-radius: 14px;
+}
+select { font-size: 18px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6b7a85;
+  margin-top: 8px;
+}
+#total { color: #5fcc45; font-size: 24px; font-weight: 700; }
+#total-receive { color: #1b2f3a; font-size: 24px; font-weight: 700; }
+
+/* Error message in red */
+#error { color: #d93025; min-height: 1em; margin: 4px 0; }
+
+button {
+  margin-top: 16px;
+  background: #5fcc45;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  padding: 16px;
+  cursor: pointer;
+}
+button:hover { background: #4fb838; }
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: url("icons/sparkle.svg");
+  background-size: 18px;
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  padding-right: 44px;
+}
+
+/* Tell the browser this page uses light colours (stops dark-mode menus) */
+:root {
+  color-scheme: light;
+}
+option {
+  background: #ffffff;
+  color: #1b2f3a;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #5fcc45;
+  box-shadow: 0 0 0 3px rgba(95, 204, 69, 0.3);
+}
