@@ -1,9 +1,11 @@
 const express = require('express');
 const pool = require('./db');
 const { calculateFee } = require('./fixed_fee');
+const path = require('path'); //telling the API to serve web pages
 
 const app = express();
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 //Connect to Database: Returns {"status": "ok"}, and an error if the database can't be reached.
 app.get('/health', async (req, res) => {
@@ -126,6 +128,17 @@ app.get('/customers/:id/transfers', async (req, res) => {
 
   const result = await pool.query(sql, params);
   res.json(result.rows);
+});
+
+// Fee preview for the web page's calculator card.
+app.get('/fees', (req, res) => {
+  const amount = Number(req.query.amount);
+  if (!Number.isFinite(amount) || amount < 10 || amount > 1000) {
+    return res.status(400).json({ error: 'amount must be between 10 and 1000 (USD)' });
+  }
+  const amountCents = Math.round(amount * 100);
+  const feeCents = calculateFee(amountCents);
+  res.json({ amount_cents: amountCents, fee_cents: feeCents, total_cents: amountCents + feeCents });
 });
 
 module.exports = app;
