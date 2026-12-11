@@ -64,5 +64,9 @@ GitHub Actions runs all tests on every push (`.github/workflows/ci.yml`).
 - Account Number depends on the Method. For DEBIT_CARD it stores a payment processor token, never a card number for privacy and security.
 - Query (B) counts all attempted transfers, no matter their status. This means it shows customer activity NOT revenue.
 
+## What I would do next/improve
+- Front-End: Connect the "Send Money Now" button so the card creates a real transfer to the database
+- Back-End: Check account numbers by method: for instance an EcoCash number must look like a Zimbabwe mobile number, a bank account like a bank account. 
+
 ## Other notes
  I developed using GitHub Codespaces, because my 2017 Intel MacBook's macOS is too old for Docker Desktop. I also used a playground repo for my database so i could learn some of the concepts I had forgotten, then committed the finished files here step by step once i was certain they made sense. 
