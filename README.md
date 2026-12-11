@@ -27,7 +27,7 @@ Bugs fixed in the original function:
 3. round(fee) rounds to rounds to whole dollars instead of cents, so a $4.50 fee becomes $4 as opposed to $5
 4. Decimal numbers are floats so can't store money exactly so I work in whole cents instead
 
-##API (Task 3)
+## API (Task 3)
 These are the API Endpints showing the: Method → Path → What it does
 
 | Method | Path | What It Does |
@@ -37,6 +37,20 @@ These are the API Endpints showing the: Method → Path → What it does
 | GET | /transfers/:id | Returns one transfer |
 | PATCH | /transfers/:id/cancel | Cancels a PENDING transfer (409 if not PENDING) |
 | GET | /customers/:id/transfers | Lists a customer's transfers, newest first. Optional `?status=PAID` |
+
+## How to run the tests (Task 4)
+The API tests use the real database, so start it first.
+
+1. `cp .env.example .env` (if you haven't already)
+2. `docker compose up -d db`
+3. `npm install`
+4. `npm test`
+
+There are 12 tests:
+- 6 unit tests for the fee calculation (`test/fee.test.js`), using the cases from the brief plus some boundary checks
+- 6 API tests (`test/api.test.js`): health check, creating a transfer, an invalid amount, another customer's recipient, an unknown transfer, and cancelling twice (409)
+
+GitHub Actions runs all tests on every push (`.github/workflows/ci.yml`).
 
 ## My Assumptions
 - Money is stored as cents (USD 10 = 1000 cents) for easy calculations and so that the amounts are always exact, with no rounding errors which comes with decimals
