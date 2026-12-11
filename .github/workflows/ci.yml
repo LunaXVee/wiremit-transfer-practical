@@ -1,0 +1,42 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: wiremit
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: transfers
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U wiremit"
+          --health-interval 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: wiremit
+      DB_PASSWORD: ci-only-password
+      DB_NAME: transfers
+      PGPASSWORD: ci-only-password
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Load schema and sample data
+        run: |
+          psql -v ON_ERROR_STOP=1 -h localhost -U wiremit -d transfers -f db/schema.sql
+          psql -v ON_ERROR_STOP=1 -h localhost -U wiremit -d transfers -f db/sample_data.sql
+      - run: npm test
