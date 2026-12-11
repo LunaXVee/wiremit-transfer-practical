@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiremit · Send money</title>
+</head>
+<body>
+  <main class="card">
+    <label for="amount">You send (USD)</label>
+    <input id="amount" type="number" min="10" max="1000" step="0.01" value="100">
+ 
+    <label for="receive">They receive (USD)</label>
+    <input id="receive" type="number" readonly>
+ 
+    <label for="method">Payment method</label>
+    <select id="method">
+      <option value="CASH_PICKUP">Cash Pickup</option>
+      <option value="MOBILE_MONEY">Mobile Money</option>
+      <option value="BANK_TRANSFER">Bank Transfer</option>
+      <option value="DEBIT_CARD">Debit Card</option>
+    </select>
+ 
+    <div class="row"><span>Our fee</span><span id="fee">-</span></div>
+    <div class="row"><span>Total to pay</span><span id="total">-</span></div>
+    <div class="row"><span>Total to receive</span><span id="total-receive">-</span></div>
+ 
+    <p id="error"></p>
+ 
+    <button id="send">Send Money Now</button>
+  </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
+ 
