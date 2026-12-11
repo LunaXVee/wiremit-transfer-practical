@@ -1,7 +1,19 @@
 # wiremit-transfer-practical
 Building a simple money transfer service for customers 
 
-## Focus area
+
+## How to run the program 
+First you need Docker installed.
+
+1. Copy the example settings: `cp .env.example .env`
+2. Start the database and API: `docker compose up --build -d`
+3. Check it is running: `curl localhost:3000/health` it should return `{"status":"ok"}`
+
+The database is created and filled with my sample data automatically on first start.
+To start again from a clean database: `docker compose down -v`, then back to step 2.
+
+
+# Focus area
 
 ## Database structure (Task 1)
 - `db/schema.sql`: all the tables and their rules (customers, recipients, transfers)
@@ -15,6 +27,16 @@ Bugs fixed in the original function:
 3. round(fee) rounds to rounds to whole dollars instead of cents, so a $4.50 fee becomes $4 as opposed to $5
 4. Decimal numbers are floats so can't store money exactly so I work in whole cents instead
 
+##API (Task 3)
+These are the API Endpints showing the: Method → Path → What it does
+
+| Method | Path | What It Does |
+|---|---|---|
+| GET | /health | Checks the API and database are up |
+| POST | /transfers | Creates a transfer. Body: `{"customerId": 1, "recipientId": 1, "amount": 50}` (amount in USD) |
+| GET | /transfers/:id | Returns one transfer |
+| PATCH | /transfers/:id/cancel | Cancels a PENDING transfer (409 if not PENDING) |
+| GET | /customers/:id/transfers | Lists a customer's transfers, newest first. Optional `?status=PAID` |
 
 ## My Assumptions
 - Money is stored as cents (USD 10 = 1000 cents) for easy calculations and so that the amounts are always exact, with no rounding errors which comes with decimals
