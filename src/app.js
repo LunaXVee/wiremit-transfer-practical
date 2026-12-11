@@ -5,7 +5,7 @@ const { calculateFee } = require('./fixed_fee');
 const app = express();
 app.use(express.json());
 
-//GET /health: Returns {"status": "ok"}, and an error if the database can't be reached.
+//Connect to Database: Returns {"status": "ok"}, and an error if the database can't be reached.
 app.get('/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
@@ -15,7 +15,7 @@ app.get('/health', async (req, res) => {
   }
 });
 
-//GET /transfers/{id}: Returns one transfer, or 404 if it doesn't exist.
+//Retrieve a Transfer from the database: Returns one transfer, or 404 if it doesn't exist.
 app.get('/transfers/:id', async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1) {
@@ -30,7 +30,7 @@ app.get('/transfers/:id', async (req, res) => {
   res.json(result.rows[0]);
 });
 
-//POST /transfers:
+//The actual transfer process with the calculation function:
 /* Body: customerId, recipientId, amount. 
    Checks that the customer exists, the recipient belongs to that customer, and the amount is between 10 and 1,000.
    Calculates the fee and total, saves the transfer as PENDING, and returns it with status 201. 
@@ -74,6 +74,58 @@ app.post('/transfers', async (req, res) => {
     [customerId, recipientId, amountCents, feeCents, totalCents]
   );
   res.status(201).json(result.rows[0]);
+});
+
+// Cancel a transfer: 
+app.patch('/transfers/:id/cancel', async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    return res.status(400).json({ error: 'Transfer id must be a positive whole number' });
+  }
+
+  // Only cancels if it is still PENDING
+  const result = await pool.query(
+    `UPDATE transfers SET status = 'CANCELLED'
+     WHERE id = $1 AND status = 'PENDING'
+     RETURNING *`,
+    [id]
+  );
+  if (result.rows.length > 0) {
+    return res.json(result.rows[0]);
+  }
+
+  // Nothing changed: either it doesn't exist (404) or it isn't PENDING (409)
+  const existing = await pool.query('SELECT status FROM transfers WHERE id = $1', [id]);
+  if (existing.rows.length === 0) {
+    return res.status(404).json({ error: 'Transfer not found' });
+  }
+  res.status(409).json({ error: `Only PENDING transfers can be cancelled. This one is ${existing.rows[0].status}` });
+});
+
+
+//List customer transfers highest first
+const STATUSES = ['PENDING', 'PAID', 'FAILED', 'CANCELLED'];
+
+app.get('/customers/:id/transfers', async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    return res.status(400).json({ error: 'Customer id must be a positive whole number' });
+  }
+  const { status } = req.query;
+  if (status !== undefined && !STATUSES.includes(status)) {
+    return res.status(400).json({ error: `status must be one of ${STATUSES.join(', ')}` });
+  }
+
+  let sql = 'SELECT * FROM transfers WHERE customer_id = $1';
+  const params = [id];
+  if (status) {
+    sql += ' AND status = $2';
+    params.push(status);
+  }
+  sql += ' ORDER BY created_at DESC';
+
+  const result = await pool.query(sql, params);
+  res.json(result.rows);
 });
 
 module.exports = app;
