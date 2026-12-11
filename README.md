@@ -8,6 +8,7 @@ First you need Docker installed.
 1. Copy the example settings: `cp .env.example .env`
 2. Start the database and API: `docker compose up --build -d`
 3. Check it is running: `curl localhost:3000/health` it should return `{"status":"ok"}`
+4. Open http://localhost:3000 in a browser to see the fee calculator card
 
 The database is created and filled with my sample data automatically on first start.
 To start again from a clean database: `docker compose down -v`, then back to step 2.
