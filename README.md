@@ -14,6 +14,11 @@ To start again from a clean database: `docker compose down -v`, then back to ste
 
 
 # Focus area
+Every task works at a basic level. I spent my extra time on the web page,
+because I enjoy design and front-end. Open http://localhost:3000
+to see a fee calculator card styled after wiremit.com. It calls GET /fees,
+which uses the same tested calculateFee function as POST /transfers,
+so the price shown always matches what is charged.
 
 ## Database structure (Task 1)
 - `db/schema.sql`: all the tables and their rules (customers, recipients, transfers)
@@ -37,6 +42,7 @@ These are the API Endpints showing the: Method → Path → What it does
 | GET | /transfers/:id | Returns one transfer |
 | PATCH | /transfers/:id/cancel | Cancels a PENDING transfer (409 if not PENDING) |
 | GET | /customers/:id/transfers | Lists a customer's transfers, newest first. Optional `?status=PAID` |
+| GET | /fees?amount=100 | Fee preview used by the web page |
 
 ## How to run the tests (Task 4)
 The API tests use the real database, so start it first.
