@@ -107,3 +107,13 @@ select:focus {
   border-color: #5fcc45;
   box-shadow: 0 0 0 3px rgba(95, 204, 69, 0.3);
 }
+
+/* "They receive" is display-only, so it shouldn't look clickable */
+input[readonly] {
+  background: #f5f7f8;
+  cursor: default;
+}
+input[readonly]:focus {
+  border-color: #dde3e8;
+  box-shadow: none;
+}
